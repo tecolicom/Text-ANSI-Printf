@@ -2,6 +2,14 @@ Revision history for Perl extension Text-ANSI-Printf
 
 {{$NEXT}}
 
+2.08 2026-12-11T11:39:15Z
+
+    - "ansiprintf" accepts escapes producing "0" such as "\x30",
+      and Unicode names including hyphen
+    - tests use Command::Run in place of Command::Runner, which
+      requires perl 5.24 since v1.0.0
+    - fix documents
+
 2.07 2025-01-30T02:35:35Z
 
     - "ansiprintf" warned when printing unicode string

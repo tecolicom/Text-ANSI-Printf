@@ -5,7 +5,7 @@ Text::ANSI::Printf - printf function to print string including ANSI sequence
 
 # VERSION
 
-Version 2.07
+Version 2.08
 
 # SYNOPSIS
 
