@@ -39,4 +39,8 @@ test '%-5s%-5s', R('Red'), G('Green') => R('Red').'  '.G('Green');
 
 test '%2$-*3$s%1$-*4$s', R('Red'), G('Green'), '5', '6', => G('Green').R('Red').'   ';
 
+# escapes producing "0", and names including hyphen
+test q([\x30\060]), "[00]";
+test q([\N{HYPHEN-MINUS}]), "[-]";
+
 done_testing;

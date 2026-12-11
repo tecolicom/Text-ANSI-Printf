@@ -20,14 +20,14 @@ sub unescape {
     s{
 	( \\ x\{[0-9a-f]+\}
 	| \\ x[0-9a-f]{2}
-	| \\ N\{[\ \w]+\}
+	| \\ N\{[\-\ \w]+\}
 	| \\ N\{U\+[0-9a-f]+\}
 	| \\ c.
 	| \\ o\{\d+\}
 	| \\ \d{1,3}
 	| \\ .
         )
-    }{ eval qq["$1"] or die "$1 : string error.\n"}xiger;
+    }{ eval qq["$1"] // die "$1 : string error.\n"}xiger;
 }
 
 1;
