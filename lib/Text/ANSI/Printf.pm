@@ -64,7 +64,7 @@ Version 2.07
 
 =head1 DESCRIPTION
 
-B<Text::ANSI::Printf> is a almost-printf-compatible library with a
+B<Text::ANSI::Printf> is an almost-printf-compatible library with a
 capability of handling:
 
     - ANSI terminal sequences
@@ -202,8 +202,10 @@ This behavior is experimental and may change in the future.
 
 =item ansi_sprintf FORMAT, LIST
 
-Use just like Perl's I<printf> and I<sprintf> functions
-except that I<printf> does not take FILEHANDLE.
+Use just like Perl's I<printf> and I<sprintf> functions.  The
+I<printf> function takes a filehandle only as a reference, such as
+C<\*STDERR> or an L<IO::File> object, given as the first argument;
+otherwise it prints to the currently selected filehandle.
 
 =back
 

@@ -21,7 +21,7 @@ Version 2.07
 
 # DESCRIPTION
 
-**Text::ANSI::Printf** is a almost-printf-compatible library with a
+**Text::ANSI::Printf** is an almost-printf-compatible library with a
 capability of handling:
 
     - ANSI terminal sequences
@@ -128,8 +128,10 @@ This behavior is experimental and may change in the future.
 - ansi\_printf FORMAT, LIST
 - ansi\_sprintf FORMAT, LIST
 
-    Use just like Perl's _printf_ and _sprintf_ functions
-    except that _printf_ does not take FILEHANDLE.
+    Use just like Perl's _printf_ and _sprintf_ functions.  The
+    _printf_ function takes a filehandle only as a reference, such as
+    `\*STDERR` or an [IO::File](https://metacpan.org/pod/IO%3A%3AFile) object, given as the first argument;
+    otherwise it prints to the currently selected filehandle.
 
 # IMPLEMENTATION NOTES
 
