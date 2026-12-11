@@ -2,14 +2,15 @@ use v5.14;
 use warnings;
 
 use App::ansiprintf;
-use Command::Runner;
+use Command::Run;
 
 sub ansiprintf {
     my @argv = @_;
-    Command::Runner->new(
-	command => sub { eval { App::ansiprintf->new->run(@argv) } },
-	stderr  => sub { warn "err: $_[0]\n" },
+    my $result = Command::Run->new(
+	command => [ sub { App::ansiprintf->new->run(@argv) } ],
+	stderr  => 'capture',
 	)->run;
+    { stdout => $result->{data}, stderr => $result->{error} };
 }
 
 1;

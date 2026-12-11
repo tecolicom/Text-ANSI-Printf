@@ -6,7 +6,7 @@ requires 'Text::ANSI::Fold::Util', '1.05';
 
 on 'test' => sub {
     requires 'Test::More', '0.98';
-    requires 'Command::Runner';
     requires 'Term::ANSIColor::Concise';
+    requires 'Command::Run', '1.06';
 };
 
